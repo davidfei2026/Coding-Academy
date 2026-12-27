@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge Academy — Learn GitHub, HTML, CSS & JS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --beginner: #22c55e;
+      --intermediate: #f59e0b;
+      --advanced: #ef4444;
+      --code-bg: #090d16;
+    }
+
+    body.light-theme {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --code-bg: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 span {
+      color: #38bdf8;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .progress-bar-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .progress-bar-fill {
+      height: 10px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--beginner), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 0.4rem;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-group span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .btn-filter {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-filter:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-filter.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .course-card.completed {
+      border-color: var(--beginner);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .topic-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+    }
+
+    .level-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .level-Beginner {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--beginner);
+    }
+
+    .level-Intermediate {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--intermediate);
+    }
+
+    .level-Advanced {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--advanced);
+    }
+
+    .course-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-text.done {
+      color: var(--beginner);
+      font-weight: 600;
+    }
+
+    .btn-open {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-open:hover {
+      opacity: 0.9;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-close {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .lesson-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .lesson-section h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .lesson-section ul {
+      padding-left: 1.25rem;
+      color: var(--text);
+    }
+
+    .lesson-section li {
+      margin-bottom: 0.35rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-top: 0.5rem;
+    }
+
+    .sandbox {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .sandbox textarea {
+      width: 100%;
+      height: 120px;
+      background: var(--code-bg);
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .sandbox-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-run {
+      background: var(--beginner);
+      color: #052e16;
+      border: none;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sandbox-frame {
+      width: 100%;
+      min-height: 110px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-complete {
+      background: var(--beginner);
+      color: #052e16;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-complete.completed-state {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="theme-toggle" id="themeToggleBtn">Light Mode</button>
+    <h1>Code<span>Forge</span> Academy</h1>
+    <p>Master GitHub Concepts, HTML, CSS, and JavaScript across Beginner, Intermediate, and Advanced tracks.</p>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 of 12 modules completed (0%)</div>
+  </header>
+
+  <main>
+    <section class="filters">
+      <div class="filter-group" id="topicFilters">
+        <span>Course:</span>
+        <button class="btn-filter active" data-topic="All">All Courses</button>
+        <button class="btn-filter" data-topic="GitHub">GitHub Concepts</button>
+        <button class="btn-filter" data-topic="HTML">HTML</button>
+        <button class="btn-filter" data-topic="CSS">CSS</button>
+        <button class="btn-filter" data-topic="JavaScript">JavaScript</button>
+      </div>
+
+      <div class="filter-group" id="levelFilters">
+        <span>Level:</span>
+        <button class="btn-filter active" data-level="All">All Levels</button>
+        <button class="btn-filter" data-level="Beginner">Beginner</button>
+        <button class="btn-filter" data-level="Intermediate">Intermediate</button>
+        <button class="btn-filter" data-level="Advanced">Advanced</button>
+      </div>
+    </section>
+
+    <section class="course-grid" id="courseGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="lessonModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.4rem;">
+            <span class="topic-tag" id="modalTopic">Topic</span>
+            <span class="level-badge" id="modalLevel">Level</span>
+          </div>
+          <h2 id="modalTitle">Lesson Title</h2>
+        </div>
+        <button class="btn-close" id="closeModalBtn">&times;</button>
+      </div>
+
+      <div class="lesson-section">
+        <h4>Overview &amp; Key Concepts</h4>
+        <p id="modalSummary" style="margin-bottom:0.6rem; color:var(--muted);"></p>
+        <ul id="modalBullets"></ul>
+      </div>
+
+      <div class="lesson-section">
+        <h4>Code Example</h4>
+        <pre id="modalCode"></pre>
+      </div>
+
+      <div class="lesson-section">
+        <h4>Interactive Sandbox (Try It Yourself)</h4>
+        <div class="sandbox">
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.5rem;">
+            Edit the HTML/CSS/JS snippet below and click <strong>Run Code</strong> to see live output.
+          </p>
+          <textarea id="sandboxInput"></textarea>
+          <div class="sandbox-actions">
+            <button class="btn-run" id="runSandboxBtn">&#9654; Run Code</button>
+          </div>
+          <iframe class="sandbox-frame" id="sandboxFrame" title="Sandbox Output"></iframe>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="status-text" id="modalStatus">Status: In Progress</span>
+        <button class="btn-complete" id="toggleCompleteBtn">Mark as Completed &#10003;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const courses = [
+      // GITHUB CONCEPTS
+      {
+        id: "gh-1",
+        topic: "GitHub",
+        level: "Beginner",
+        title: "Repositories, Commits & Pushing Code",
+        summary: "Learn how Git tracks file history and how GitHub hosts your repositories in the cloud.",
+        bullets: [
+          "git init creates a new local repository on your machine.",
+          "git add stages modified files; git commit saves a snapshot with a message.",
+          "git push uploads your local commits to a remote GitHub repository."
+        ],
+        code: `git init\ngit add .\ngit commit -m "Initial project commit"\ngit branch -M main\ngit remote add origin https://github.com/username/repo.git\ngit push -u origin main`,
+        playground: `<h3>Git Workflow Cheatsheet</h3>\n<p>1. Edit files &rarr; 2. <code>git add</code> &rarr; 3. <code>git commit</code> &rarr; 4. <code>git push</code></p>`
+      },
+      {
+        id: "gh-2",
+        topic: "GitHub",
+        level: "Intermediate",
+        title: "Branching, Pull Requests & Merge Conflicts",
+        summary: "Collaborate safely on teams without breaking the main production branch.",
+        bullets: [
+          "Create isolated feature branches using git checkout -b feature-name.",
+          "Open a Pull Request (PR) on GitHub to review code before merging.",
+          "Resolve merge conflicts by choosing which incoming or current lines to keep."
+        ],
+        code: `git checkout -b feature/login-form\n# Make edits and commit\ngit push -u origin feature/login-form\n# Open Pull Request on GitHub UI`,
+        playground: `<button onclick="alert('Pull Request Approved & Merged!')">Simulate PR Merge</button>`
+      },
+      {
+        id: "gh-3",
+        topic: "GitHub",
+        level: "Advanced",
+        title: "GitHub Actions CI/CD & Interactive Rebasing",
+        summary: "Automate testing and deployments with YAML workflows and keep clean Git histories.",
+        bullets: [
+          "GitHub Actions workflows live inside .github/workflows/*.yml.",
+          "Trigger automated test suites on every push or pull_request event.",
+          "Use git rebase -i HEAD~3 to squash messy work-in-progress commits."
+        ],
+        code: `name: CI Pipeline\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm install && npm test`,
+        playground: `<div style="font-family:monospace; color:green; padding:8px;">&#10004; Build Passed | &#10004; 42 Unit Tests Passed</div>`
+      },
+
+      // HTML
+      {
+        id: "html-1",
+        topic: "HTML",
+        level: "Beginner",
+        title: "Document Structure, Headings & Links",
+        summary: "Build the skeleton of every webpage using core HTML5 tags and attributes.",
+        bullets: [
+          "Every HTML5 page starts with <!DOCTYPE html> and wraps content in <html>.",
+          "Use <h1> through <h6> for hierarchy, <p> for paragraphs, and <a> for links.",
+          "Always include alt attributes on <img> tags for accessibility."
+        ],
+        code: `<!DOCTYPE html>\n<html>\n  <body>\n    <h1>Welcome to My Site</h1>\n    <p>Visit <a href="https://github.com">GitHub</a> to see my code.</p>\n  </body>\n</html>`,
+        playground: `<h2>Hello HTML!</h2>\n<p>Edit this text and click <strong>Run Code</strong>.</p>`
+      },
+      {
+        id: "html-2",
+        topic: "HTML",
+        level: "Intermediate",
+        title: "Semantic HTML5 & Accessible Forms",
+        summary: "Replace generic divs with meaningful landmarks and validated user input forms.",
+        bullets: [
+          "Semantic elements (<header>, <nav>, <main>, <article>, <footer>) improve SEO and screen readers.",
+          "Pair <label for='id'> with <input id='id'> so clicking labels focuses inputs.",
+          "Use native validation attributes like required, type='email', and pattern."
+        ],
+        code: `<form>\n  <label for="email">Email Address:</label>\n  <input id="email" type="email" required placeholder="you@example.com" />\n  <button type="submit">Subscribe</button>\n</form>`,
+        playground: `<form onsubmit="event.preventDefault(); alert('Valid form submitted!')">\n  <label>Email: <input type="email" required placeholder="dev@site.com"></label>\n  <button type="submit">Submit</button>\n</form>`
+      },
+      {
+        id: "html-3",
+        topic: "HTML",
+        level: "Advanced",
+        title: "Custom Web Components, Canvas & ARIA",
+        summary: "Create reusable native custom elements, 2D graphics, and accessible widgets.",
+        bullets: [
+          "Define custom HTML tags using customElements.define() and Shadow DOM.",
+          "Use <canvas> for high-performance 2D game rendering and data visualization.",
+          "Apply ARIA roles and aria-live regions for dynamic screen-reader announcements."
+        ],
+        code: `<canvas id="box" width="200" height="80"></canvas>\n<script>\n  const ctx = document.getElementById('box').getContext('2d');\n  ctx.fillStyle = '#0284c7';\n  ctx.fillRect(10, 10, 150, 50);\n<\/script>`,
+        playground: `<canvas id="c" width="240" height="80" style="border:1px solid #ccc"></canvas>\n<script>\n  const ctx = document.getElementById('c').getContext('2d');\n  ctx.fillStyle = '#22c55e';\n  ctx.fillRect(20, 15, 180, 50);\n<\/script>`
+      },
+
+      // CSS
+      {
+        id: "css-1",
+        topic: "CSS",
+        level: "Beginner",
+        title: "Selectors, Colors & The Box Model",
+        summary: "Style HTML elements and understand how margin, border, padding, and content interact.",
+        bullets: [
+          "Target elements by tag (p), class (.card), or ID (#header).",
+          "Set box-sizing: border-box so padding doesn't unexpectedly increase element width.",
+          "Padding creates inner breathing room; margin creates outer spacing between elements."
+        ],
+        code: `.card {\n  box-sizing: border-box;\n  background-color: #1e293b;\n  color: white;\n  padding: 20px;\n  margin: 16px;\n  border: 2px solid #38bdf8;\n  border-radius: 8px;\n}`,
+        playground: `<style>\n  .box { background: #0284c7; color: white; padding: 16px; border-radius: 8px; font-family: sans-serif; }\n</style>\n<div class="box">Styled with the CSS Box Model!</div>`
+      },
+      {
+        id: "css-2",
+        topic: "CSS",
+        level: "Intermediate",
+        title: "Flexbox, CSS Grid & Responsive Design",
+        summary: "Build modern multi-column layouts that adapt smoothly to mobile and desktop screens.",
+        bullets: [
+          "Flexbox aligns items along a single row or column (justify-content, align-items).",
+          "CSS Grid builds two-dimensional rows and columns with repeat(auto-fit, minmax(...)).",
+          "Media queries (@media) adjust styles based on viewport width."
+        ],
+        code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  gap: 12px;\n}`,
+        playground: `<style>\n  .row { display: flex; gap: 10px; font-family: sans-serif; }\n  .item { flex: 1; background: #f59e0b; padding: 12px; text-align: center; font-weight: bold; border-radius: 6px; }\n</style>\n<div class="row"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>`
+      },
+      {
+        id: "css-3",
+        topic: "CSS",
+        level: "Advanced",
+        title: "Custom Properties, Keyframes & Container Queries",
+        summary: "Architect scalable design systems with CSS variables, GPU animations, and container queries.",
+        bullets: [
+          "Define reusable theme tokens inside :root { --accent: #38bdf8; }.",
+          "Animate transform and opacity with @keyframes for smooth 60fps performance.",
+          "Use @container queries to style components based on parent width rather than screen size."
+        ],
+        code: `@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n}\n.badge { animation: pulse 2s infinite ease-in-out; }`,
+        playground: `<style>\n  @keyframes spin { to { transform: rotate(360deg); } }\n  .loader { width: 32px; height: 32px; border: 4px solid #cbd5e1; border-top-color: #0284c7; border-radius: 50%; animation: spin 1s linear infinite; margin: 16px; }\n</style>\n<div class="loader"></div>`
+      },
+
+      // JAVASCRIPT
+      {
+        id: "js-1",
+        topic: "JavaScript",
+        level: "Beginner",
+        title: "Variables, Functions & DOM Manipulation",
+        summary: "Make web pages interactive by storing data and responding to user clicks.",
+        bullets: [
+          "Use const for values that won't be reassigned and let for mutable variables.",
+          "Select HTML elements with document.querySelector() and update textContent.",
+          "Attach interactivity using element.addEventListener('click', ...)."
+        ],
+        code: `const btn = document.querySelector('#greetBtn');\nbtn.addEventListener('click', () => {\n  alert('Hello from JavaScript!');\n});`,
+        playground: `<button id="btn">Click Me</button>\n<p id="out" style="font-family:sans-serif;">Waiting...</p>\n<script>\n  let count = 0;\n  document.getElementById('btn').onclick = () => {\n    count++;\n    document.getElementById('out').textContent = 'Clicked ' + count + ' times!';\n  };\n<\/script>`
+      },
+      {
+        id: "js-2",
+        topic: "JavaScript",
+        level: "Intermediate",
+        title: "Array Methods, Fetch API & Async/Await",
+        summary: "Transform data cleanly and fetch live JSON from external APIs asynchronously.",
+        bullets: [
+          "Use .map(), .filter(), and .reduce() instead of verbose for-loops.",
+          "async/await makes asynchronous Promises read like synchronous code.",
+          "Wrap fetch() calls in try/catch blocks to handle network errors gracefully."
+        ],
+        code: `async function loadUsers() {\n  try {\n    const res = await fetch('/api/users');\n    const users = await res.json();\n    console.log(users.map(u => u.name));\n  } catch (err) {\n    console.error('Failed to load:', err);\n  }\n}`,
+        playground: `<div id="list" style="font-family:sans-serif; padding:8px;"></div>\n<script>\n  const nums = [1, 2, 3, 4, 5, 6];\n  const doubledEvens = nums.filter(n => n % 2 === 0).map(n => n * 10);\n  document.getElementById('list').textContent = 'Filtered & Doubled Evens: ' + doubledEvens.join(', ');\n<\/script>`
+      },
+      {
+        id: "js-3",
+        topic: "JavaScript",
+        level: "Advanced",
+        title: "Closures, Debouncing & Event Loop Architecture",
+        summary: "Master JavaScript internals, memory closures, and performance optimization patterns.",
+        bullets: [
+          "A closure allows an inner function to retain access to its outer scope variables.",
+          "Debouncing delays function execution until rapid events (like typing) pause.",
+          "Understand the Call Stack, Microtask Queue (Promises), and Macrotask Queue (setTimeout)."
+        ],
+        code: `function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}`,
+        playground: `<input id="search" placeholder="Type fast (debounced 400ms)..." style="padding:6px; width:240px;" />\n<p id="log" style="font-family:sans-serif;">Idle</p>\n<script>\n  let timer;\n  document.getElementById('search').addEventListener('input', (e) => {\n    document.getElementById('log').textContent = 'Typing...';\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      document.getElementById('log').textContent = 'Searched for: ' + e.target.value;\n    }, 400);\n  });\n<\/script>`
+      }
+    ];
+
+    let activeTopic = "All";
+    let activeLevel = "All";
+    let completedIds = [];
+    try {
+      completedIds = JSON.parse(localStorage.getItem("codeforge_completed") || "[]");
+    } catch (e) {
+      completedIds = [];
+    }
+    let currentCourseId = null;
+
+    const courseGrid = document.getElementById("courseGrid");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const lessonModal = document.getElementById("lessonModal");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      const isLight = document.body.classList.contains("light-theme");
+      themeToggleBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
+    });
+
+    function updateProgress() {
+      const total = courses.length;
+      const done = completedIds.length;
+      const pct = Math.round((done / total) * 100);
+      progressFill.style.width = pct + "%";
+      progressLabel.textContent = `${done} of ${total} modules completed (${pct}%)`;
+    }
+
+    function renderCourses() {
+      courseGrid.innerHTML = "";
+      const filtered = courses.filter(c => {
+        const matchTopic = activeTopic === "All" || c.topic === activeTopic;
+        const matchLevel = activeLevel === "All" || c.level === activeLevel;
+        return matchTopic && matchLevel;
+      });
+
+      filtered.forEach(course => {
+        const isDone = completedIds.includes(course.id);
+        const card = document.createElement("article");
+        card.className = `course-card ${isDone ? "completed" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="topic-tag">${course.topic}</span>
+              <span class="level-badge level-${course.level}">${course.level}</span>
+            </div>
+            <h3>${course.title}</h3>
+            <p>${course.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span class="status-text ${isDone ? "done" : ""}">
+              ${isDone ? "&#10003; Completed" : "Not started"}
+            </span>
+            <button class="btn-open" data-id="${course.id}">Start Lesson</button>
+          </div>
+        `;
+        courseGrid.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-open").forEach(btn => {
+        btn.addEventListener("click", () => openLesson(btn.dataset.id));
+      });
+    }
+
+    function openLesson(id) {
+      const course = courses.find(c => c.id === id);
+      if (!course) return;
+      currentCourseId = id;
+
+      document.getElementById("modalTopic").textContent = course.topic;
+      const levelBadge = document.getElementById("modalLevel");
+      levelBadge.textContent = course.level;
+      levelBadge.className = `level-badge level-${course.level}`;
+
+      document.getElementById("modalTitle").textContent = course.title;
+      document.getElementById("modalSummary").textContent = course.summary;
+
+      const bulletsEl = document.getElementById("modalBullets");
+      bulletsEl.innerHTML = course.bullets.map(b => `<li>${b}</li>`).join("");
+
+      document.getElementById("modalCode").textContent = course.code;
+      document.getElementById("sandboxInput").value = course.playground;
+      runSandbox();
+
+      updateModalCompleteButton();
+      lessonModal.classList.add("open");
+    }
+
+    function runSandbox() {
+      const code = document.getElementById("sandboxInput").value;
+      const frame = document.getElementById("sandboxFrame");
+      frame.srcdoc = code;
+    }
+
+    function updateModalCompleteButton() {
+      const isDone = completedIds.includes(currentCourseId);
+      const btn = document.getElementById("toggleCompleteBtn");
+      const status = document.getElementById("modalStatus");
+      if (isDone) {
+        btn.textContent = "Completed \u2713 (Click to Undo)";
+        btn.classList.add("completed-state");
+        status.textContent = "Status: Completed";
+      } else {
+        btn.textContent = "Mark as Completed \u2713";
+        btn.classList.remove("completed-state");
+        status.textContent = "Status: In Progress";
+      }
+    }
+
+    document.querySelectorAll("#topicFilters .btn-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#topicFilters .btn-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTopic = btn.dataset.topic;
+        renderCourses();
+      });
+    });
+
+    document.querySelectorAll("#levelFilters .btn-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#levelFilters .btn-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLevel = btn.dataset.level;
+        renderCourses();
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      lessonModal.classList.remove("open");
+    });
+
+    lessonModal.addEventListener("click", (e) => {
+      if (e.target === lessonModal) lessonModal.classList.remove("open");
+    });
+
+    document.getElementById("runSandboxBtn").addEventListener("click", runSandbox);
+
+    document.getElementById("toggleCompleteBtn").addEventListener("click", () => {
+      if (!currentCourseId) return;
+      if (completedIds.includes(currentCourseId)) {
+        completedIds = completedIds.filter(id => id !== currentCourseId);
+      } else {
+        completedIds.push(currentCourseId);
+      }
+      try {
+        localStorage.setItem("codeforge_completed", JSON.stringify(completedIds));
+      } catch (e) {}
+      updateModalCompleteButton();
+      updateProgress();
+      renderCourses();
+    });
+
+    updateProgress();
+    renderCourses();
+  </script>
+</body>
+</html>
