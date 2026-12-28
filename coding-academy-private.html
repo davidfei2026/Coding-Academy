@@ -617,7 +617,7 @@ const $=id=>document.getElementById(id), levels=['Beginner','Intermediate','Adva
 const original=courses.slice(); courses.length=0;
 Object.entries(curriculum).forEach(([topic,tracks])=>tracks.forEach((points,i)=>{const old=original.find(c=>c.topic===topic&&c.level===levels[i]);courses.push({id:old?.id||topic+'-'+i,topic,level:levels[i],title:old?.title||topic+' — '+levels[i],summary:old?.summary||points.map(x=>x.split('|')[0]).slice(0,4).join(' · '),points,old});}));
 let state={answers:{},completed:[],positions:{},days:[]}, enabled=false, activeTopic='All',activeLevel='All',current=null,page=0;
-function save(){}function init(){let box=$('consent');box.innerHTML='<strong>Private learning mode</strong><p>Nothing is saved by this app after you close or reload this page. XP and streaks are disabled.</p><a href="coding-academy-upgraded.html">Switch to optional saved progress</a>';$('privacy').onclick=()=>box.hidden=!box.hidden;}
+function save(){}function init(){let box=$('consent');box.innerHTML='<strong>Private learning mode</strong><p>Nothing is saved by this app after you close or reload this page. XP and streaks are disabled.</p><a href="coding-academy.html">Switch to optional saved progress</a>';$('privacy').onclick=()=>box.hidden=!box.hidden;}
 
 const day=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function streak(){let d=new Date(),n=0; const key=()=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!state.days.includes(key()))d.setDate(d.getDate()-1);while(state.days.includes(key())){n++;d.setDate(d.getDate()-1)}return n;}
