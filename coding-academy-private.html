@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge Academy — Learn GitHub, HTML, CSS & JS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --beginner: #22c55e;
+      --intermediate: #f59e0b;
+      --advanced: #ef4444;
+      --code-bg: #090d16;
+    }
+
+    body.light-theme {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --code-bg: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 span {
+      color: #38bdf8;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .progress-bar-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .progress-bar-fill {
+      height: 10px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--beginner), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 0.4rem;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-group span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .btn-filter {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-filter:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-filter.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .course-card.completed {
+      border-color: var(--beginner);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .topic-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+    }
+
+    .level-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .level-Beginner {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--beginner);
+    }
+
+    .level-Intermediate {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--intermediate);
+    }
+
+    .level-Advanced {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--advanced);
+    }
+
+    .course-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-text.done {
+      color: var(--beginner);
+      font-weight: 600;
+    }
+
+    .btn-open {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-open:hover {
+      opacity: 0.9;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-close {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .lesson-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .lesson-section h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .lesson-section ul {
+      padding-left: 1.25rem;
+      color: var(--text);
+    }
+
+    .lesson-section li {
+      margin-bottom: 0.35rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-top: 0.5rem;
+    }
+
+    .sandbox {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .sandbox textarea {
+      width: 100%;
+      height: 120px;
+      background: var(--code-bg);
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .sandbox-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-run {
+      background: var(--beginner);
+      color: #052e16;
+      border: none;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sandbox-frame {
+      width: 100%;
+      min-height: 110px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-complete {
+      background: var(--beginner);
+      color: #052e16;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-complete.completed-state {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+  
+.course-card{cursor:pointer}.stats{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}.consent{padding:1rem;border:1px solid var(--border);background:var(--surface);margin:1rem auto;max-width:1100px;border-radius:12px}.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.actions button,.answer{padding:.65rem 1rem;border:1px solid var(--border);background:var(--surface-hover);color:var(--text);border-radius:8px;cursor:pointer}.actions button:disabled{opacity:.45;cursor:not-allowed}.answer{display:block;width:100%;text-align:left;margin:.6rem 0}.answer.correct{border-color:var(--beginner)}.answer.wrong{border-color:var(--advanced)}.modal.expanded{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}.page-track{height:6px;background:var(--border);border-radius:8px;overflow:hidden;margin:1rem 0}.page-track span{display:block;height:100%;background:var(--primary)}#feedback{min-height:2rem} [hidden]{display:none!important}.modal pre{white-space:pre-wrap;overflow-wrap:anywhere}.consent a{color:var(--primary)} @media(max-width:600px){.theme-toggle{position:static;margin-bottom:1rem}.modal-header{flex-wrap:wrap}}
+</style></head><body><header><button class="theme-toggle" id="theme">Light Mode</button><h1>Code<span>Forge</span> Academy</h1><p>Learn to code, one concept at a time.</p><div class="progress-bar-container"><div class="progress-bar-fill" id="progressFill"></div></div><div id="progressLabel"></div><div class="stats" id="stats"></div><button class="btn-filter" id="privacy">Privacy settings</button></header><section class="consent" id="consent"></section><main><section class="filters"><div class="filter-group" id="topics"></div><div class="filter-group" id="levels"></div></section><section class="course-grid" id="courseGrid"></section></main><div class="modal-backdrop" id="lessonModal"><div class="modal" id="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><span class="topic-tag" id="modalTopic"></span> <span id="modalLevel"></span><h2 id="modalTitle"></h2></div><div class="actions"><button id="fullscreen">⛶ Full screen</button><button id="close">✕ Close</button></div></div><div class="actions"><strong id="pageNumber"></strong><span id="pageKind"></span></div><div class="page-track"><span id="pageFill"></span></div><section class="lesson-section" id="lesson"></section><section id="practice" hidden class="lesson-section"><h4>Original module example</h4><p id="overview"></p><pre id="example"></pre><details><summary>HTML / CSS / JavaScript playground</summary><div class="sandbox"><textarea id="sandboxInput" aria-label="Sandbox code"></textarea><button class="btn-run" id="run">Run Code</button><iframe class="sandbox-frame" sandbox="allow-scripts" id="sandboxFrame" title="Sandbox output"></iframe></div></details></section><div class="modal-footer actions"><button id="prev">← Previous</button><span id="feedback" role="status"></span><button id="next">Next →</button></div></div></div><script>    const courses = [
+      // GITHUB CONCEPTS
+      {
+        id: "gh-1",
+        topic: "GitHub",
+        level: "Beginner",
+        title: "Repositories, Commits & Pushing Code",
+        summary: "Learn how Git tracks file history and how GitHub hosts your repositories in the cloud.",
+        bullets: [
+          "git init creates a new local repository on your machine.",
+          "git add stages modified files; git commit saves a snapshot with a message.",
+          "git push uploads your local commits to a remote GitHub repository."
+        ],
+        code: `git init\ngit add .\ngit commit -m "Initial project commit"\ngit branch -M main\ngit remote add origin https://github.com/username/repo.git\ngit push -u origin main`,
+        playground: `<h3>Git Workflow Cheatsheet</h3>\n<p>1. Edit files &rarr; 2. <code>git add</code> &rarr; 3. <code>git commit</code> &rarr; 4. <code>git push</code></p>`
+      },
+      {
+        id: "gh-2",
+        topic: "GitHub",
+        level: "Intermediate",
+        title: "Branching, Pull Requests & Merge Conflicts",
+        summary: "Collaborate safely on teams without breaking the main production branch.",
+        bullets: [
+          "Create isolated feature branches using git checkout -b feature-name.",
+          "Open a Pull Request (PR) on GitHub to review code before merging.",
+          "Resolve merge conflicts by choosing which incoming or current lines to keep."
+        ],
+        code: `git checkout -b feature/login-form\n# Make edits and commit\ngit push -u origin feature/login-form\n# Open Pull Request on GitHub UI`,
+        playground: `<button onclick="alert('Pull Request Approved & Merged!')">Simulate PR Merge</button>`
+      },
+      {
+        id: "gh-3",
+        topic: "GitHub",
+        level: "Advanced",
+        title: "GitHub Actions CI/CD & Interactive Rebasing",
+        summary: "Automate testing and deployments with YAML workflows and keep clean Git histories.",
+        bullets: [
+          "GitHub Actions workflows live inside .github/workflows/*.yml.",
+          "Trigger automated test suites on every push or pull_request event.",
+          "Use git rebase -i HEAD~3 to squash messy work-in-progress commits."
+        ],
+        code: `name: CI Pipeline\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm install && npm test`,
+        playground: `<div style="font-family:monospace; color:green; padding:8px;">&#10004; Build Passed | &#10004; 42 Unit Tests Passed</div>`
+      },
+
+      // HTML
+      {
+        id: "html-1",
+        topic: "HTML",
+        level: "Beginner",
+        title: "Document Structure, Headings & Links",
+        summary: "Build the skeleton of every webpage using core HTML5 tags and attributes.",
+        bullets: [
+          "Every HTML5 page starts with <!DOCTYPE html> and wraps content in <html>.",
+          "Use <h1> through <h6> for hierarchy, <p> for paragraphs, and <a> for links.",
+          "Always include alt attributes on <img> tags for accessibility."
+        ],
+        code: `<!DOCTYPE html>\n<html>\n  <body>\n    <h1>Welcome to My Site</h1>\n    <p>Visit <a href="https://github.com">GitHub</a> to see my code.</p>\n  </body>\n</html>`,
+        playground: `<h2>Hello HTML!</h2>\n<p>Edit this text and click <strong>Run Code</strong>.</p>`
+      },
+      {
+        id: "html-2",
+        topic: "HTML",
+        level: "Intermediate",
+        title: "Semantic HTML5 & Accessible Forms",
+        summary: "Replace generic divs with meaningful landmarks and validated user input forms.",
+        bullets: [
+          "Semantic elements (<header>, <nav>, <main>, <article>, <footer>) improve SEO and screen readers.",
+          "Pair <label for='id'> with <input id='id'> so clicking labels focuses inputs.",
+          "Use native validation attributes like required, type='email', and pattern."
+        ],
+        code: `<form>\n  <label for="email">Email Address:</label>\n  <input id="email" type="email" required placeholder="you@example.com" />\n  <button type="submit">Subscribe</button>\n</form>`,
+        playground: `<form onsubmit="event.preventDefault(); alert('Valid form submitted!')">\n  <label>Email: <input type="email" required placeholder="dev@site.com"></label>\n  <button type="submit">Submit</button>\n</form>`
+      },
+      {
+        id: "html-3",
+        topic: "HTML",
+        level: "Advanced",
+        title: "Custom Web Components, Canvas & ARIA",
+        summary: "Create reusable native custom elements, 2D graphics, and accessible widgets.",
+        bullets: [
+          "Define custom HTML tags using customElements.define() and Shadow DOM.",
+          "Use <canvas> for high-performance 2D game rendering and data visualization.",
+          "Apply ARIA roles and aria-live regions for dynamic screen-reader announcements."
+        ],
+        code: `<canvas id="box" width="200" height="80"></canvas>\n<script>\n  const ctx = document.getElementById('box').getContext('2d');\n  ctx.fillStyle = '#0284c7';\n  ctx.fillRect(10, 10, 150, 50);\n<\/script>`,
+        playground: `<canvas id="c" width="240" height="80" style="border:1px solid #ccc"></canvas>\n<script>\n  const ctx = document.getElementById('c').getContext('2d');\n  ctx.fillStyle = '#22c55e';\n  ctx.fillRect(20, 15, 180, 50);\n<\/script>`
+      },
+
+      // CSS
+      {
+        id: "css-1",
+        topic: "CSS",
+        level: "Beginner",
+        title: "Selectors, Colors & The Box Model",
+        summary: "Style HTML elements and understand how margin, border, padding, and content interact.",
+        bullets: [
+          "Target elements by tag (p), class (.card), or ID (#header).",
+          "Set box-sizing: border-box so padding doesn't unexpectedly increase element width.",
+          "Padding creates inner breathing room; margin creates outer spacing between elements."
+        ],
+        code: `.card {\n  box-sizing: border-box;\n  background-color: #1e293b;\n  color: white;\n  padding: 20px;\n  margin: 16px;\n  border: 2px solid #38bdf8;\n  border-radius: 8px;\n}`,
+        playground: `<style>\n  .box { background: #0284c7; color: white; padding: 16px; border-radius: 8px; font-family: sans-serif; }\n</style>\n<div class="box">Styled with the CSS Box Model!</div>`
+      },
+      {
+        id: "css-2",
+        topic: "CSS",
+        level: "Intermediate",
+        title: "Flexbox, CSS Grid & Responsive Design",
+        summary: "Build modern multi-column layouts that adapt smoothly to mobile and desktop screens.",
+        bullets: [
+          "Flexbox aligns items along a single row or column (justify-content, align-items).",
+          "CSS Grid builds two-dimensional rows and columns with repeat(auto-fit, minmax(...)).",
+          "Media queries (@media) adjust styles based on viewport width."
+        ],
+        code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  gap: 12px;\n}`,
+        playground: `<style>\n  .row { display: flex; gap: 10px; font-family: sans-serif; }\n  .item { flex: 1; background: #f59e0b; padding: 12px; text-align: center; font-weight: bold; border-radius: 6px; }\n</style>\n<div class="row"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div>`
+      },
+      {
+        id: "css-3",
+        topic: "CSS",
+        level: "Advanced",
+        title: "Custom Properties, Keyframes & Container Queries",
+        summary: "Architect scalable design systems with CSS variables, GPU animations, and container queries.",
+        bullets: [
+          "Define reusable theme tokens inside :root { --accent: #38bdf8; }.",
+          "Animate transform and opacity with @keyframes for smooth 60fps performance.",
+          "Use @container queries to style components based on parent width rather than screen size."
+        ],
+        code: `@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.06); }\n}\n.badge { animation: pulse 2s infinite ease-in-out; }`,
+        playground: `<style>\n  @keyframes spin { to { transform: rotate(360deg); } }\n  .loader { width: 32px; height: 32px; border: 4px solid #cbd5e1; border-top-color: #0284c7; border-radius: 50%; animation: spin 1s linear infinite; margin: 16px; }\n</style>\n<div class="loader"></div>`
+      },
+
+      // JAVASCRIPT
+      {
+        id: "js-1",
+        topic: "JavaScript",
+        level: "Beginner",
+        title: "Variables, Functions & DOM Manipulation",
+        summary: "Make web pages interactive by storing data and responding to user clicks.",
+        bullets: [
+          "Use const for values that won't be reassigned and let for mutable variables.",
+          "Select HTML elements with document.querySelector() and update textContent.",
+          "Attach interactivity using element.addEventListener('click', ...)."
+        ],
+        code: `const btn = document.querySelector('#greetBtn');\nbtn.addEventListener('click', () => {\n  alert('Hello from JavaScript!');\n});`,
+        playground: `<button id="btn">Click Me</button>\n<p id="out" style="font-family:sans-serif;">Waiting...</p>\n<script>\n  let count = 0;\n  document.getElementById('btn').onclick = () => {\n    count++;\n    document.getElementById('out').textContent = 'Clicked ' + count + ' times!';\n  };\n<\/script>`
+      },
+      {
+        id: "js-2",
+        topic: "JavaScript",
+        level: "Intermediate",
+        title: "Array Methods, Fetch API & Async/Await",
+        summary: "Transform data cleanly and fetch live JSON from external APIs asynchronously.",
+        bullets: [
+          "Use .map(), .filter(), and .reduce() instead of verbose for-loops.",
+          "async/await makes asynchronous Promises read like synchronous code.",
+          "Wrap fetch() calls in try/catch blocks to handle network errors gracefully."
+        ],
+        code: `async function loadUsers() {\n  try {\n    const res = await fetch('/api/users');\n    const users = await res.json();\n    console.log(users.map(u => u.name));\n  } catch (err) {\n    console.error('Failed to load:', err);\n  }\n}`,
+        playground: `<div id="list" style="font-family:sans-serif; padding:8px;"></div>\n<script>\n  const nums = [1, 2, 3, 4, 5, 6];\n  const doubledEvens = nums.filter(n => n % 2 === 0).map(n => n * 10);\n  document.getElementById('list').textContent = 'Filtered & Doubled Evens: ' + doubledEvens.join(', ');\n<\/script>`
+      },
+      {
+        id: "js-3",
+        topic: "JavaScript",
+        level: "Advanced",
+        title: "Closures, Debouncing & Event Loop Architecture",
+        summary: "Master JavaScript internals, memory closures, and performance optimization patterns.",
+        bullets: [
+          "A closure allows an inner function to retain access to its outer scope variables.",
+          "Debouncing delays function execution until rapid events (like typing) pause.",
+          "Understand the Call Stack, Microtask Queue (Promises), and Macrotask Queue (setTimeout)."
+        ],
+        code: `function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}`,
+        playground: `<input id="search" placeholder="Type fast (debounced 400ms)..." style="padding:6px; width:240px;" />\n<p id="log" style="font-family:sans-serif;">Idle</p>\n<script>\n  let timer;\n  document.getElementById('search').addEventListener('input', (e) => {\n    document.getElementById('log').textContent = 'Typing...';\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      document.getElementById('log').textContent = 'Searched for: ' + e.target.value;\n    }, 400);\n  });\n<\/script>`
+      }
+    ];
+
+
+const curriculum={"TypeScript": [["Type annotations|A type annotation declares the expected type of a value.|Types change the runtime value.", "Inference|TypeScript can infer a type from an initializer.|Every variable requires an annotation.", "Functions|Parameter and return types describe a function contract.|Return types force a function to run twice.", "Arrays|string[] describes an array of strings.|string[] describes a single string.", "Interfaces|An interface describes the shape of an object.|An interface creates a runtime object."], ["Union types|A union allows a value to have one of several types.|A union requires every member type at once.", "Narrowing|A typeof check can narrow a union.|Narrowing deletes properties at runtime.", "Generics|A generic parameter preserves relationships between types.|Generics always produce strings.", "Optional properties|A question mark marks a property as optional.|Optional properties are always present.", "Type aliases|A type alias gives a type a reusable name.|Aliases create runtime classes.", "Literal types|Literal types restrict values to specific literals.|Literal types allow all values.", "Unknown|Unknown requires checks before most operations.|Unknown disables all checking.", "Readonly|Readonly prevents assignment through the typed reference.|Readonly deeply freezes the runtime object."], ["Mapped types|Mapped types transform properties of another type.|Mapped types loop over runtime objects.", "Conditional types|Conditional types select a type using an extends test.|Conditional types execute runtime branches.", "Discriminated unions|A shared literal field identifies each union variant.|Every variant must have identical fields.", "Keyof|keyof produces a union of property keys.|keyof returns property values.", "Indexed access|T[K] obtains the type of a property.|T[K] always produces number.", "Utility types|Partial makes properties optional.|Partial removes all properties.", "Type guards|A predicate can communicate narrowing to the compiler.|Predicates bypass all runtime checks.", "Never|Never represents values that cannot occur.|Never represents any value.", "Satisfies|satisfies checks compatibility while retaining useful inference.|satisfies converts runtime values.", "Declaration files|Declaration files describe types for existing JavaScript.|Declaration files execute application code."]], "Python": [["Variables|Assignment binds a name to a value.|Variables must be declared with let.", "Strings|Strings are immutable sequences of text.|Strings can be changed in place.", "Lists|Lists are ordered mutable collections.|Lists cannot contain multiple items.", "Conditionals|Indentation groups statements under an if condition.|Python requires curly braces for if blocks.", "Functions|def defines a reusable function.|def immediately executes its body."], ["Dictionaries|Dictionaries map keys to values.|Dictionaries only accept integer keys.", "Loops|for iterates over an iterable.|for always repeats forever.", "Comprehensions|A list comprehension builds a list from an iterable.|Comprehensions modify every input in place.", "Exceptions|try and except handle matching exceptions.|except prevents all errors from occurring.", "Files|with can close a file automatically.|Files never need closing.", "Modules|import makes module functionality available.|import copies source into every function.", "Classes|Classes define behavior for instances.|Classes can never hold state.", "Virtual environments|A virtual environment isolates project dependencies.|It changes the Python language syntax."], ["Iterators|An iterator yields successive values via next.|An iterator must store all values in memory.", "Generators|yield suspends a function and produces a value.|yield ends the program.", "Decorators|A decorator transforms or wraps a function or class.|A decorator is only a comment.", "Context managers|Context managers handle entry and exit of a with block.|They only work with strings.", "Async|await suspends a coroutine while waiting for an awaitable.|await makes CPU work automatically parallel.", "Typing|Type hints describe expected types without enforcing them by default.|Type hints automatically validate all runtime inputs.", "Testing|Assertions in tests check expected behavior.|Tests guarantee all bugs are absent.", "Profiling|Profiling measures where execution time is spent.|Profiling automatically fixes bottlenecks.", "Dataclasses|Dataclasses can generate initialization methods.|Dataclasses cannot contain methods.", "Packaging|Project metadata describes dependencies and build configuration.|Packaging requires copying dependencies into source files."]], "Common Languages & Uses": [["JavaScript|JavaScript runs in browsers and also on servers.|JavaScript is only used for databases.", "Python|Python is common in automation and data science.|Python is exclusively a markup language.", "HTML|HTML describes web document structure.|HTML is a general-purpose programming language.", "CSS|CSS describes presentation and layout.|CSS stores database records.", "SQL|SQL queries and changes relational data.|SQL is primarily a graphics language."], ["Java|Java is widely used for backend and enterprise software.|Java is identical to JavaScript.", "C|C is used in systems and embedded programming.|C requires a browser.", "C++|C++ is used for performance-sensitive software and games.|C++ cannot use classes.", "C#|C# is used with .NET and game development.|C# is a stylesheet language.", "Go|Go is common in network services and infrastructure.|Go only creates web page markup.", "Rust|Rust emphasizes memory safety without a garbage collector.|Rust requires manual freeing of every allocation.", "Swift|Swift is widely used for Apple platform apps.|Swift is a database query language.", "Kotlin|Kotlin is commonly used for Android development.|Kotlin only runs in web browsers."], ["Language selection|Choose a language based on project constraints and ecosystem.|One language is best for all tasks.", "Compilation|Compilation translates source into another representation.|Compilation always means running in a browser.", "Interpreters|Interpreters execute program representations at runtime.|Interpreters cannot run loops.", "Static typing|Static typing checks types before execution where supported.|Static typing means variables never change.", "Dynamic typing|Dynamic typing checks operations against runtime values.|Dynamic typing means values have no types.", "Garbage collection|Garbage collection reclaims unreachable managed memory.|It guarantees no memory growth.", "Memory ownership|Ownership rules can constrain how resources are shared.|Ownership means every value is global.", "Interoperability|Interfaces and bindings let languages exchange functionality.|Different languages can never communicate.", "Concurrency|Concurrency organizes overlapping tasks.|Concurrency always requires multiple CPU cores.", "Portability|Portability depends on runtime, dependencies and platform APIs.|All code runs unchanged everywhere."]], "Core Concepts & Tools": [["Algorithms|An algorithm is a sequence of steps for solving a problem.|An algorithm is a brand of computer.", "Variables|Variables associate names with values.|Variables are always files.", "Control flow|Conditions and loops determine execution order.|Programs always execute every line once.", "Terminal|A terminal provides a text interface for commands.|A terminal is only a web browser.", "Editors|Code editors help write and navigate source code.|Editors automatically guarantee correct code."], ["Debugging|A debugger can pause execution and inspect state.|Debuggers remove all bugs automatically.", "Data structures|Data structures organize values for access and updates.|All data structures have identical performance.", "Git|Git records changes in a repository.|Git is the same as GitHub.", "APIs|An API defines how software components interact.|An API must always be a website.", "Testing|Tests compare actual behavior against expectations.|One passing test proves correctness.", "Dependencies|Dependencies are external components used by a project.|Dependencies never need updates.", "HTTP|HTTP defines request and response semantics.|HTTP is a programming language.", "JSON|JSON is a text format for structured data.|JSON can directly store executable functions."], ["Complexity|Big O describes asymptotic growth of resource use.|Big O predicts exact execution time.", "Recursion|Recursive functions call themselves with a terminating condition.|Recursion never needs a base case.", "Caching|Caching reuses stored results to avoid repeated work.|Caches are always perfectly fresh.", "Concurrency|Concurrent tasks can overlap in progress.|Concurrency and parallelism are identical.", "CI|Continuous integration runs automated checks on changes.|CI replaces source control.", "Security|Validate untrusted input at appropriate trust boundaries.|Client-side checks alone secure a server.", "Architecture|Architecture organizes components and their relationships.|Architecture only means visual styling.", "Observability|Logs metrics and traces help explain system behavior.|Observability prevents every failure.", "Accessibility|Accessible interfaces support diverse users and assistive technologies.|Accessibility means only choosing colors.", "Deployment|Deployment delivers a version to a target environment.|Deployment always requires a physical server."]], "GitHub": [["Repository|A repository stores project history.|A repository only stores screenshots.", "Commit|A commit records a snapshot of staged changes.|A commit automatically publishes a website.", "Staging|Staging selects changes for the next commit.|Staging deletes the working tree.", "Remote|A remote names another repository location.|A remote is a local variable.", "Status|git status describes working tree and staging state.|git status changes project files."], ["Staging|Staging selects changes for the next commit.|Staging deletes the working tree.", "Remote|A remote names another repository location.|A remote is a local variable.", "Status|git status describes working tree and staging state.|git status changes project files.", "Branches|A branch points to a line of development.|A branch is a separate Git installation.", "Pull requests|Pull requests propose changes for review.|Pull requests guarantee approval.", "Merge conflicts|Conflicts require reconciliation of incompatible edits.|Conflicts always delete history.", "Fetch|Fetch downloads remote history without merging it.|Fetch always overwrites local edits.", "Ignore|gitignore specifies intentionally untracked patterns.|gitignore erases tracked history."], ["Repository|A repository stores project history.|A repository only stores screenshots.", "Commit|A commit records a snapshot of staged changes.|A commit automatically publishes a website.", "Staging|Staging selects changes for the next commit.|Staging deletes the working tree.", "Remote|A remote names another repository location.|A remote is a local variable.", "Status|git status describes working tree and staging state.|git status changes project files.", "Branches|A branch points to a line of development.|A branch is a separate Git installation.", "Pull requests|Pull requests propose changes for review.|Pull requests guarantee approval.", "Merge conflicts|Conflicts require reconciliation of incompatible edits.|Conflicts always delete history.", "Fetch|Fetch downloads remote history without merging it.|Fetch always overwrites local edits.", "Ignore|gitignore specifies intentionally untracked patterns.|gitignore erases tracked history."]], "HTML": [["Elements|Elements represent document structure.|Elements are database tables.", "Attributes|Attributes provide additional element information.|Attributes always execute scripts.", "Headings|Headings organize document sections.|Headings should only be chosen by font size.", "Links|An anchor with href links to a resource.|An anchor must submit a form.", "Images|Alt text describes meaningful image content.|Alt text is always a filename."], ["Headings|Headings organize document sections.|Headings should only be chosen by font size.", "Links|An anchor with href links to a resource.|An anchor must submit a form.", "Images|Alt text describes meaningful image content.|Alt text is always a filename.", "Forms|Labels identify form controls.|Labels replace input controls.", "Semantics|Semantic elements describe their purpose.|All elements convey identical meaning.", "Tables|Tables represent tabular data.|Tables are required for all layouts.", "Accessibility|Keyboard access helps users navigate controls.|Mouse access is sufficient for everyone.", "Metadata|The head contains document metadata.|The head is the main visible article."], ["Elements|Elements represent document structure.|Elements are database tables.", "Attributes|Attributes provide additional element information.|Attributes always execute scripts.", "Headings|Headings organize document sections.|Headings should only be chosen by font size.", "Links|An anchor with href links to a resource.|An anchor must submit a form.", "Images|Alt text describes meaningful image content.|Alt text is always a filename.", "Forms|Labels identify form controls.|Labels replace input controls.", "Semantics|Semantic elements describe their purpose.|All elements convey identical meaning.", "Tables|Tables represent tabular data.|Tables are required for all layouts.", "Accessibility|Keyboard access helps users navigate controls.|Mouse access is sufficient for everyone.", "Metadata|The head contains document metadata.|The head is the main visible article."]], "CSS": [["Selectors|Selectors match elements to style.|Selectors create database records.", "Cascade|The cascade resolves competing declarations.|The last rule always wins regardless of origin.", "Box model|Padding sits between content and border.|Margin sits inside content.", "Flexbox|Flexbox arranges items along axes.|Flexbox requires tables.", "Grid|Grid supports two-dimensional layouts.|Grid only supports one column."], ["Box model|Padding sits between content and border.|Margin sits inside content.", "Flexbox|Flexbox arranges items along axes.|Flexbox requires tables.", "Grid|Grid supports two-dimensional layouts.|Grid only supports one column.", "Media queries|Media queries conditionally apply styles.|Media queries download videos.", "Units|rem is relative to root font size.|rem always equals one pixel.", "Specificity|Specificity helps resolve competing selectors.|Specificity is determined by file size.", "Variables|Custom properties can be reused with var().|Custom properties are JavaScript variables.", "Transitions|Transitions interpolate supported property changes.|Transitions can animate every property."], ["Selectors|Selectors match elements to style.|Selectors create database records.", "Cascade|The cascade resolves competing declarations.|The last rule always wins regardless of origin.", "Box model|Padding sits between content and border.|Margin sits inside content.", "Flexbox|Flexbox arranges items along axes.|Flexbox requires tables.", "Grid|Grid supports two-dimensional layouts.|Grid only supports one column.", "Media queries|Media queries conditionally apply styles.|Media queries download videos.", "Units|rem is relative to root font size.|rem always equals one pixel.", "Specificity|Specificity helps resolve competing selectors.|Specificity is determined by file size.", "Variables|Custom properties can be reused with var().|Custom properties are JavaScript variables.", "Transitions|Transitions interpolate supported property changes.|Transitions can animate every property."]], "JavaScript": [["Variables|let declares a block-scoped variable.|let declares an HTML element.", "Functions|Functions encapsulate reusable behavior.|Functions must always return strings.", "Arrays|Arrays hold ordered values.|Arrays cannot be indexed.", "Objects|Objects associate properties with values.|Objects cannot contain functions.", "Events|Event listeners react to dispatched events.|Listeners run continuously without events."], ["Arrays|Arrays hold ordered values.|Arrays cannot be indexed.", "Objects|Objects associate properties with values.|Objects cannot contain functions.", "Events|Event listeners react to dispatched events.|Listeners run continuously without events.", "DOM|The DOM represents a document as nodes.|The DOM is a database server.", "Promises|Promises represent eventual fulfillment or rejection.|Promises always resolve immediately.", "Modules|Modules can export and import bindings.|Modules require all variables to be global.", "Closures|Closures retain access to lexical bindings.|Closures erase outer variables.", "Errors|try and catch handle thrown exceptions.|catch prevents all bugs."], ["Variables|let declares a block-scoped variable.|let declares an HTML element.", "Functions|Functions encapsulate reusable behavior.|Functions must always return strings.", "Arrays|Arrays hold ordered values.|Arrays cannot be indexed.", "Objects|Objects associate properties with values.|Objects cannot contain functions.", "Events|Event listeners react to dispatched events.|Listeners run continuously without events.", "DOM|The DOM represents a document as nodes.|The DOM is a database server.", "Promises|Promises represent eventual fulfillment or rejection.|Promises always resolve immediately.", "Modules|Modules can export and import bindings.|Modules require all variables to be global.", "Closures|Closures retain access to lexical bindings.|Closures erase outer variables.", "Errors|try and catch handle thrown exceptions.|catch prevents all bugs."]]};
+
+const $=id=>document.getElementById(id), levels=['Beginner','Intermediate','Advanced'];
+const original=courses.slice(); courses.length=0;
+Object.entries(curriculum).forEach(([topic,tracks])=>tracks.forEach((points,i)=>{const old=original.find(c=>c.topic===topic&&c.level===levels[i]);courses.push({id:old?.id||topic+'-'+i,topic,level:levels[i],title:old?.title||topic+' — '+levels[i],summary:old?.summary||points.map(x=>x.split('|')[0]).slice(0,4).join(' · '),points,old});}));
+let state={answers:{},completed:[],positions:{},days:[]}, enabled=false, activeTopic='All',activeLevel='All',current=null,page=0;
+function save(){}function init(){let box=$('consent');box.innerHTML='<strong>Private learning mode</strong><p>Nothing is saved by this app after you close or reload this page. XP and streaks are disabled.</p><a href="coding-academy-upgraded.html">Switch to optional saved progress</a>';$('privacy').onclick=()=>box.hidden=!box.hidden;}
+
+const day=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function streak(){let d=new Date(),n=0; const key=()=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!state.days.includes(key()))d.setDate(d.getDate()-1);while(state.days.includes(key())){n++;d.setDate(d.getDate()-1)}return n;}
+function stats(){let done=state.completed.length,pct=Math.round(done/courses.length*100);$('progressFill').style.width=pct+'%';$('progressLabel').textContent=`${done} of ${courses.length} modules completed (${pct}%)`;$('stats').textContent=enabled?`⚡ ${Object.keys(state.answers).length*10+done*50} XP  •  🔥 ${streak()} day streak`:'Progress is temporary • XP and streaks disabled';}
+function filters(id,values,active,fn){let el=$(id);el.replaceChildren();values.forEach(v=>{let b=document.createElement('button');b.className='btn-filter'+(v===active?' active':'');b.textContent=v==='All'?'All '+(id==='topics'?'Courses':'Levels'):v;b.onclick=()=>{fn(v);render()};el.append(b)})}
+function render(){filters('topics',['All',...Object.keys(curriculum)],activeTopic,v=>activeTopic=v);filters('levels',['All',...levels],activeLevel,v=>activeLevel=v);$('courseGrid').replaceChildren();courses.filter(c=>(activeTopic==='All'||c.topic===activeTopic)&&(activeLevel==='All'||c.level===activeLevel)).forEach(c=>{let card=document.createElement('article');card.className='course-card';card.innerHTML=`<div><div class="card-top"><span class="topic-tag">${c.topic}</span><span class="level-badge level-${c.level}">${c.level}</span></div><h3>${c.title}</h3><p>${c.summary}</p></div><div class="card-footer"><span>${state.completed.includes(c.id)?'✓ Completed':c.points.length*2+' pages · '+c.points.length+' quizzes'}</span><button class="btn-open">${state.completed.includes(c.id)?'Review':state.positions[c.id]?'Resume':'Start course'}</button></div>`;card.onclick=()=>open(c);$('courseGrid').append(card)});stats()}
+function open(c){current=c;page=state.completed.includes(c.id)?0:Math.min(state.positions[c.id]||0,c.points.length*2-1);$('lessonModal').classList.add('open');show();$('close').focus()}
+function show(){let c=current,total=c.points.length*2,idx=Math.floor(page/2),[name,correct,wrong]=c.points[idx].split('|'),quiz=page%2===1,key=c.id+':'+idx;state.positions[c.id]=page;save();$('modalTopic').textContent=c.topic;$('modalLevel').className='level-badge level-'+c.level;$('modalLevel').textContent=c.level;$('modalTitle').textContent=name;$('pageNumber').textContent=`${page+1}/${total}`;$('pageKind').textContent=quiz?'Knowledge check':'Learn';$('pageFill').style.width=(page+1)/total*100+'%';$('lesson').replaceChildren();$('feedback').textContent='';$('prev').disabled=page===0;$('next').disabled=quiz&&!state.answers[key];$('next').textContent=page===total-1?'Finish course ✓':'Next →';$('practice').hidden=quiz||idx!==0||!c.old;
+if(! $('practice').hidden){$('overview').textContent=c.old.summary+' '+c.old.bullets.join(' ');$('example').textContent=c.old.code;$('sandboxInput').value=c.old.playground;}
+let h=document.createElement('h4');h.textContent=quiz?'Which statement is correct?':'Key concept';$('lesson').append(h);
+if(!quiz){let t=document.createElement('p');t.textContent=correct;$('lesson').append(t);let hint=document.createElement('p');hint.style.marginTop='1rem';hint.textContent='Think about how this concept differs from other tools or language features. The next page checks your understanding.';$('lesson').append(hint)}else{let options=idx%2?[wrong,correct]:[correct,wrong];options.forEach(text=>{let b=document.createElement('button');b.className='answer';b.textContent=text;if(state.answers[key]&&text===correct)b.classList.add('correct');b.onclick=()=>{if(text===correct){b.classList.add('correct');if(!state.answers[key]){state.answers[key]=true;if(enabled&&!state.days.includes(day()))state.days.push(day());save()}$('feedback').textContent=enabled?'Correct! +10 XP for your first correct answer.':'Correct!';$('next').disabled=false;stats()}else{b.classList.add('wrong');$('feedback').textContent='Not quite. Try again, or use Previous to review.'}};$('lesson').append(b)});if(state.answers[key])$('feedback').textContent='Already answered correctly.'}
+$('panel').scrollTop=0;}
+$('prev').onclick=()=>{if(page>0){page--;show()}};$('next').onclick=()=>{if($('next').disabled)return;if(page<current.points.length*2-1){page++;show()}else{if(!state.completed.includes(current.id))state.completed.push(current.id);save();close();}};
+function close(){$('lessonModal').classList.remove('open');$('panel').classList.remove('expanded');$('fullscreen').textContent='⛶ Full screen';$('sandboxFrame').srcdoc='';render()}
+$('close').onclick=close;$('lessonModal').onclick=e=>{if(e.target===$('lessonModal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lessonModal').classList.contains('open'))close()});$('fullscreen').onclick=()=>{let on=$('panel').classList.toggle('expanded');$('fullscreen').textContent=on?'Exit full screen':'⛶ Full screen'};$('run').onclick=()=>{$('sandboxFrame').srcdoc=$('sandboxInput').value};$('theme').onclick=()=>{let on=document.body.classList.toggle('light-theme');$('theme').textContent=on?'Dark Mode':'Light Mode'};
+init();render();
+</script></body></html>
